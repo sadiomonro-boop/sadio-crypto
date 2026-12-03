@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadio Crypto — Independent Builder</title>
+<meta name="description" content="Sadio Crypto — independent builder focused on AI agents and open-source crypto tooling.">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg-card: #111a2e;
+    --bg-card-hover: #16223c;
+    --text: #e8edf7;
+    --muted: #9aa7c2;
+    --accent: #2dd4bf;
+    --accent-dim: #1a8a7d;
+    --gold: #f5b942;
+    --border: #22304f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    padding: 56px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent-dim);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-top: 10px;
+    max-width: 520px;
+    margin-left: auto; margin-right: auto;
+  }
+  .badge {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 14px;
+    border: 1px solid var(--accent-dim);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+  h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin-right: 10px;
+    vertical-align: 1px;
+  }
+  p { color: var(--muted); margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  .project {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .project:last-child { margin-bottom: 0; }
+  .project:hover { background: var(--bg-card-hover); }
+  .project h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .project h3 a { color: var(--text); }
+  .project h3 a:hover { color: var(--accent); text-decoration: none; }
+  .project p { font-size: 0.95rem; margin-bottom: 10px; }
+  .links { font-size: 0.9rem; }
+  .links a { margin-right: 16px; white-space: nowrap; }
+
+  .connect-list { list-style: none; }
+  .connect-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .connect-list li:last-child { border-bottom: none; }
+  .connect-list .label { color: var(--muted); font-size: 0.95rem; }
+  .connect-list .value { text-align: right; word-break: break-all; }
+  .ens { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+
+  footer {
+    padding: 28px 0 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (min-width: 640px) {
+    h1 { font-size: 3rem; }
+    header.hero { padding: 72px 0 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="logo" src="https://www.blockchainiq.co/partner-avatars/sadiocrypto.jpg" alt="Sadio Crypto logo">
+    <h1>Sadio Crypto</h1>
+    <p class="tagline">Independent builder focused on AI agents and open-source crypto tooling.</p>
+    <span class="badge">Builder &middot; Open Source &middot; Crypto</span>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I build trading bots, research agents and on-chain tools, and share what I learn with the crypto community. My work is open source: autonomous agents that research markets, execute trades and log everything on-chain — plus the connectors and skills that let other agents do the same.</p>
+    <p>I work independently, in the open, and I ship real things: live agents, working demos and public repos you can read and run yourself.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3><a href="https://github.com/sadiomonro-boop/stockpilot-markets">StockPilot Markets</a></h3>
+      <p>Autonomous research-to-portfolio agent that executes real swaps on Uniswap (testnet) and mirrors its journal to Hedera. Built for ETHGlobal Agentic Markets.</p>
+      <div class="links">
+        <a href="https://github.com/sadiomonro-boop/stockpilot-markets">GitHub</a>
+        <a href="https://sadiomonro-boop.github.io/stockpilot-markets/">Live demo</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3><a href="https://github.com/sadiomonro-boop/stockpilot-agent">StockPilot</a></h3>
+      <p>Research-to-portfolio agent for tokenized stocks — paper trading with every trade logged on-chain.</p>
+      <div class="links">
+        <a href="https://github.com/sadiomonro-boop/stockpilot-agent">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3><a href="https://www.blockchainiq.co/partners/sadiocrypto">Blockchain IQ Integrations</a></h3>
+      <p>Three open-source connectors (Solana Agent Kit, Vercel AI SDK, Bankr Skills) that let AI agents buy Blockchain IQ data per call.</p>
+      <div class="links">
+        <a href="https://www.blockchainiq.co/partners/sadiocrypto">Partner page</a>
+        <a href="https://github.com/sadiomonro-boop/blockchain-iq-solana-agent-kit">Solana Agent Kit</a>
+        <a href="https://github.com/sadiomonro-boop/blockchain-iq-vercel-ai-sdk">Vercel AI SDK</a>
+        <a href="https://github.com/sadiomonro-boop/blockchain-iq-bankr-skills">Bankr Skills</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3><a href="https://agensi.io">Lantern Launch Radar</a></h3>
+      <p>Token-radar skill for AI agents, listed on Agensi.io.</p>
+      <div class="links">
+        <a href="https://agensi.io">Agensi.io listing</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3><a href="https://www.youtube.com/@vicecityshorts-s2v">GTA 6 Shorts</a></h3>
+      <p>Daily GTA 6 fan animations — Lucia &amp; Leon, police chases and Vice City vibes.</p>
+      <div class="links">
+        <a href="https://www.youtube.com/@vicecityshorts-s2v">YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect">
+    <h2>Connect</h2>
+    <ul class="connect-list">
+      <li><span class="label">X (Twitter)</span><span class="value"><a href="https://x.com/sadiocrypto">@sadiocrypto</a></span></li>
+      <li><span class="label">YouTube</span><span class="value"><a href="https://www.youtube.com/@vicecityshorts-s2v">@vicecityshorts-s2v</a></span></li>
+      <li><span class="label">GitHub</span><span class="value"><a href="https://github.com/sadiomonro-boop">@sadiomonro-boop</a></span></li>
+      <li><span class="label">Email</span><span class="value"><a href="mailto:sadiocrypto@gmail.com">sadiocrypto@gmail.com</a></span></li>
+      <li><span class="label">ENS</span><span class="value ens">sadiocrypto.blockchainiq.eth</span></li>
+      <li><span class="label">Blockchain IQ</span><span class="value"><a href="https://www.blockchainiq.co/partners/sadiocrypto">Partner page</a></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Built by Sadio Crypto &middot; 2026
+  </footer>
+
+</div>
+</body>
+</html>
