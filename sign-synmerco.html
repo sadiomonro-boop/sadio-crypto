@@ -47,7 +47,7 @@ document.getElementById('sign').onclick = async function(){
     var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
     var account = accounts[0];
     if (account.toLowerCase() !== ADDRESS.toLowerCase()) {
-      st.textContent = "Wallet yang terhubung: " + account + " — bukan wallet baru. Ganti akun ke wallet 0x82EF... di aplikasi wallet, lalu tekan lagi.";
+      st.textContent = "Wallet yang terhubung: " + account + " — bukan wallet baru. Ganti akun ke wallet 0x6b81... di aplikasi wallet, lalu tekan lagi.";
       return;
     }
     st.textContent = "Meminta tanda tangan di wallet...";
