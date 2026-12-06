@@ -22,6 +22,7 @@ button.secondary{background:#555}
 <p>Pesan yang akan ditandatangani (personal_sign — bukan transaksi, tanpa gas):</p>
 <pre id="msg"></pre>
 <button id="sign">Tanda tangani</button>
+<button id="switch" class="secondary">Ganti akun wallet</button>
 <p id="status"></p>
 <textarea id="sig" readonly style="display:none"></textarea>
 <button id="copy" class="secondary" style="display:none">Salin signature</button>
@@ -36,6 +37,26 @@ function toHex(str){
   for (var i = 0; i < bytes.length; i++) { out += ("0" + bytes[i].toString(16)).slice(-2); }
   return out;
 }
+document.getElementById('switch').onclick = async function(){
+  var st = document.getElementById('status');
+  if (!window.ethereum) {
+    st.textContent = "Wallet tidak ditemukan. Buka halaman ini dari browser di DALAM aplikasi wallet kamu.";
+    return;
+  }
+  try {
+    st.textContent = "Memilih akun... pilih Account 3 di MetaMask.";
+    await window.ethereum.request({ method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] });
+    var accounts = await window.ethereum.request({ method: 'eth_accounts' });
+    var account = accounts[0] || "";
+    if (account.toLowerCase() === ADDRESS.toLowerCase()) {
+      st.textContent = "Akun sudah benar: " + account + ". Sekarang tekan Tanda tangani.";
+    } else {
+      st.textContent = "Akun yang terpilih: " + account + " — masih bukan wallet baru (0x6b81...). Coba lagi dan pilih Account 3.";
+    }
+  } catch (e) {
+    st.textContent = "Gagal ganti akun: " + (e && e.message ? e.message : e);
+  }
+};
 document.getElementById('sign').onclick = async function(){
   var st = document.getElementById('status');
   if (!window.ethereum) {
