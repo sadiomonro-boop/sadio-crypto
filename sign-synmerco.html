@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanda tangan Synmerco — Agent 2</title>
+<style>
+body{font-family:sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#111;line-height:1.5}
+h1{font-size:20px}
+code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}
+pre{background:#f4f4f4;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+button{font-size:17px;padding:12px 20px;border:0;border-radius:10px;background:#0a7a5c;color:#fff;width:100%;margin-top:12px}
+button.secondary{background:#555}
+#status{margin-top:14px;font-weight:bold}
+#sig{width:100%;min-height:90px;font-size:13px}
+.small{color:#555;font-size:13px}
+</style>
+</head>
+<body>
+<h1>Tanda tangan pendaftaran Synmerco (Agent 2)</h1>
+<p>Wallet baru: <code>0x82EF0485871A607fD5E5f76A0436D0866a56A69E</code></p>
+<p>Pesan yang akan ditandatangani (personal_sign — bukan transaksi, tanpa gas):</p>
+<pre id="msg"></pre>
+<button id="sign">Tanda tangani</button>
+<p id="status"></p>
+<textarea id="sig" readonly style="display:none"></textarea>
+<button id="copy" class="secondary" style="display:none">Salin signature</button>
+<p class="small">Setelah signature muncul, salin lalu kirim ke Kira di WhatsApp. Halaman ini tidak mengirim apa pun ke mana-mana — signature hanya tampil di layar kamu.</p>
+<script>
+var ADDRESS = "0x82EF0485871A607fD5E5f76A0436D0866a56A69E";
+var MESSAGE = "Synmerco sign-up (synmerco.com)\n\nI control this wallet and want to register it on Synmerco as:\ndid:pkh:eip155:8453:0x82EF0485871A607fD5E5f76A0436D0866a56A69E\n\nOnly sign this on synmerco.com or in your own agent.\nNonce: dd1997423c5d4926963d4bd75ac9eaef";
+document.getElementById('msg').textContent = MESSAGE;
+function toHex(str){
+  var out = "0x";
+  var bytes = new TextEncoder().encode(str);
+  for (var i = 0; i < bytes.length; i++) { out += ("0" + bytes[i].toString(16)).slice(-2); }
+  return out;
+}
+document.getElementById('sign').onclick = async function(){
+  var st = document.getElementById('status');
+  if (!window.ethereum) {
+    st.textContent = "Wallet tidak ditemukan. Buka halaman ini dari browser di DALAM aplikasi wallet kamu (mis. MetaMask / Trust Wallet), bukan dari Chrome biasa.";
+    return;
+  }
+  try {
+    st.textContent = "Menghubungkan wallet...";
+    var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    var account = accounts[0];
+    if (account.toLowerCase() !== ADDRESS.toLowerCase()) {
+      st.textContent = "Wallet yang terhubung: " + account + " — bukan wallet baru. Ganti akun ke wallet 0x82EF... di aplikasi wallet, lalu tekan lagi.";
+      return;
+    }
+    st.textContent = "Meminta tanda tangan di wallet...";
+    var sig = await window.ethereum.request({ method: 'personal_sign', params: [toHex(MESSAGE), ADDRESS] });
+    st.textContent = "Berhasil! Salin signature di bawah ini dan kirim ke Kira.";
+    var box = document.getElementById('sig');
+    box.style.display = "block";
+    box.value = sig;
+    document.getElementById('copy').style.display = "block";
+  } catch (e) {
+    st.textContent = "Gagal: " + (e && e.message ? e.message : e);
+  }
+};
+document.getElementById('copy').onclick = function(){
+  var box = document.getElementById('sig');
+  box.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  if (navigator.clipboard) { navigator.clipboard.writeText(box.value).catch(function(){}); }
+  document.getElementById('status').textContent = "Signature disalin. Kirim ke Kira di WhatsApp.";
+};
+</script>
+</body>
+</html>
