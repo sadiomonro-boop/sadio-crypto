@@ -114,6 +114,37 @@
   .connect-list .value { text-align: right; word-break: break-all; }
   .ens { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
 
+  .brand-parent { text-align: center; margin-bottom: 24px; }
+  .brand-parent img {
+    width: 180px; height: 180px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    object-fit: cover;
+  }
+  .brand-parent p { margin-top: 12px; }
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+  }
+  .brand {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .brand:hover { background: var(--bg-card-hover); }
+  .brand img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+  .brand h3 { font-size: 1rem; margin-top: 10px; }
+  .brand p { font-size: 0.85rem; margin-top: 2px; }
+
   footer {
     padding: 28px 0 40px;
     text-align: center;
@@ -223,7 +254,43 @@
     </ul>
   </section>
 
+  <section id="brands">
+    <h2>The Sadio Family</h2>
+    <div class="brand-parent">
+      <img src="assets/sadio-company.jpg" alt="Sadio Company logo" loading="lazy">
+      <p><strong>Sadio Company</strong> — one creator, five brands.</p>
+    </div>
+    <div class="brand-grid">
+      <div class="brand">
+        <img src="assets/sadio-research.jpg" alt="Sadio Research logo" loading="lazy">
+        <h3>Sadio Research</h3>
+        <p>AI agents &amp; bounty builds</p>
+      </div>
+      <div class="brand">
+        <img src="assets/sadio-crypto.jpg" alt="Sadio Crypto logo" loading="lazy">
+        <h3>Sadio Crypto</h3>
+        <p>Crypto education on X</p>
+      </div>
+      <div class="brand">
+        <img src="assets/sadio-studio.jpg" alt="Sadio Studio logo" loading="lazy">
+        <h3>Sadio Studio</h3>
+        <p>Animation, music &amp; video clips</p>
+      </div>
+      <div class="brand">
+        <img src="assets/sadio-template.jpg" alt="Sadio Template logo" loading="lazy">
+        <h3>Sadio Template</h3>
+        <p>Slowmotion templates on TikTok &amp; CapCut</p>
+      </div>
+      <div class="brand">
+        <img src="assets/sadio-games.jpg" alt="Sadio Games logo" loading="lazy">
+        <h3>Sadio Games</h3>
+        <p>Indie games</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
+    Part of the Sadio family: Research &middot; Crypto &middot; Studio &middot; Template &middot; Games<br>
     Built by Sadio Crypto &middot; 2026
   </footer>
 
